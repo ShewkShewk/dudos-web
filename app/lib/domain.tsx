@@ -115,3 +115,18 @@ export type EntryAward = {
 	entryName: string;
 	schoolName: string;
 }
+
+export type StudentParticipationReport = {
+	studentId: number;
+	studentFirstName: string;
+	studentLastName: string;
+	schoolName: string;
+	tournamentCount: number;
+	tournaments: TournamentParticipationEntry[];
+}
+
+export type TournamentParticipationEntry = {
+	tournamentId: number;
+	tournamentName: string;
+	active: boolean;
+}

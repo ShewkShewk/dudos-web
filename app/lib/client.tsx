@@ -4,6 +4,7 @@ import {
 	EntryAward,
 	Event,
 	SpeakerAward,
+	StudentParticipationReport,
 	Summary,
 	Tournament,
 	TournamentEventSchoolCounts,
@@ -60,4 +61,8 @@ export async function GetEntryAwards(tournamentId: string, eventId: string, limi
 
 export async function GetSummary(): Promise<Summary> {
 	return apiRequest<Summary>(`/summary`, {method: "GET"})
+}
+
+export async function GetStudentParticipationReport(): Promise<StudentParticipationReport[]> {
+	return apiRequest<StudentParticipationReport[]>(`/reports/students/participation`, {method: "GET"})
 }

@@ -23,7 +23,8 @@ import {
 	FrameIcon,
 	PieChartIcon,
 	MapIcon,
-	TerminalIcon
+	TerminalIcon,
+	FileTextIcon
 } from "lucide-react"
 
 export const data = {
@@ -68,6 +69,15 @@ export const data = {
 					url: "/tournaments/awards"
 				}
 			],
+		},
+		{
+			title: "Reports",
+			url: "#",
+			icon: (
+				<FileTextIcon
+				/>
+			),
+			items: [],
 		},
 	],
 	navSecondary: [

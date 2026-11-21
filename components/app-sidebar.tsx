@@ -77,7 +77,12 @@ export const data = {
 				<FileTextIcon
 				/>
 			),
-			items: [],
+			items: [
+				{
+					title: "Student Participation",
+					url: "/reports/student-participation"
+				}
+			],
 		},
 	],
 	navSecondary: [

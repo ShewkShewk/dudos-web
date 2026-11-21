@@ -51,3 +51,12 @@ function escapeCsvField(value: string): string {
 	}
 	return value
 }
+
+// Keeps only the tournaments where the student is marked active, and recounts tournamentCount to
+// match. Students with no active tournaments stay in, with a count of 0.
+export function activeTournamentsOnly(students: StudentParticipationReport[]): StudentParticipationReport[] {
+	return students.map(student => {
+		const tournaments = student.tournaments.filter(tournament => tournament.active)
+		return {...student, tournaments, tournamentCount: tournaments.length}
+	})
+}

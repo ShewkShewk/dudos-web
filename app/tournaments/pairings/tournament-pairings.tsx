@@ -44,7 +44,7 @@ export function TournamentPairingsTable({tournament, userEmail}: TournamentPairi
 			</div>
 		)
 	}
-	const eventPairings = [...tournamentPairings.eventPairings].sort((a, b) => a.pairings.length - b.pairings.length)
+	const eventPairings = [...tournamentPairings.eventPairings.filter(pairing => pairing.pairings && pairing.pairings.length > 0)].sort((a, b) => a.pairings.length - b.pairings.length)
 	const visibleEventPairings = eventPairings.filter(pairing => !hiddenEvents.has(pairing.name))
 	const hiddenEventNames = eventPairings.filter(pairing => hiddenEvents.has(pairing.name)).map(pairing => pairing.name)
 
@@ -68,14 +68,14 @@ export function TournamentPairingsTable({tournament, userEmail}: TournamentPairi
 
 			{
 				hiddenEventNames.length > 0 &&
-				<HiddenEventsBar hiddenEventNames={hiddenEventNames} onShow={showEvent} onShowAll={showAllEvents}/>
+                <HiddenEventsBar hiddenEventNames={hiddenEventNames} onShow={showEvent} onShowAll={showAllEvents}/>
 			}
 
 			<div className="min-w-0 max-w-full columns-1 gap-1 space-y-1 overflow-hidden md:columns-2">
 				{
 					visibleEventPairings.map(pairing => (
 						<div key={pairing.name}
-						     className="inline-block w-full min-w-0 max-w-full break-inside-avoid overflow-hidden">
+							 className="inline-block w-full min-w-0 max-w-full break-inside-avoid overflow-hidden">
 							<EventPairingTable eventPairing={pairing} onHide={() => hideEvent(pairing.name)}/>
 						</div>
 					))

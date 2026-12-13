@@ -15,6 +15,10 @@ type SharedTournamentsContextValue = {
 	importTournament: (id: number) => Promise<void>
 	deleteTournament: (id: number) => Promise<void>
 	loading: boolean
+	// The tournament picked in the tournament tools. Kept here so it survives switching tools.
+	// Null until one is picked, or once it is deleted or no longer loaded.
+	chosenTournament: Tournament | null
+	chooseTournament: (tournament: Tournament | null) => void
 }
 
 const SharedTournamentContext = createContext<SharedTournamentsContextValue | null>(null)
@@ -22,6 +26,12 @@ const SharedTournamentContext = createContext<SharedTournamentsContextValue | nu
 export function TournamentsDataProvider({children}: { children: React.ReactNode }) {
 	const [tournaments, setTournaments] = useState<Tournament[]>([])
 	const [loading, setLoading] = useState(true)
+	const [chosenTournamentId, setChosenTournamentId] = useState<number | null>(null)
+	// Looked up by id, so the chosen tournament picks up a new updatedTime after a refresh.
+	const chosenTournament = tournaments.find(t => t.id == chosenTournamentId && t.loaded) ?? null
+	const chooseTournament = useCallback((tournament: Tournament | null) => {
+		setChosenTournamentId(tournament?.id ?? null)
+	}, [])
 
 	const refreshTournaments = useCallback(async () => {
 		setLoading(true)
@@ -57,7 +67,10 @@ export function TournamentsDataProvider({children}: { children: React.ReactNode 
 
 	return (
 		<SharedTournamentContext.Provider
-			value={{tournaments, refreshTournaments, loading, importTournament, deleteTournament}}>
+			value={{
+				tournaments, refreshTournaments, loading, importTournament, deleteTournament,
+				chosenTournament, chooseTournament,
+			}}>
 			{children}
 		</SharedTournamentContext.Provider>
 	)

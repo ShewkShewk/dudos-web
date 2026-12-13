@@ -56,7 +56,7 @@ The school check-ins commit (`4852c94`) is the reference example:
 - `app/layout.tsx` (root): calls `auth()`. With no session it renders `LoginPage` in place of the app. Otherwise it renders the sidebar shell and the `Toaster`. There is no middleware.
 - `app/page.tsx`: a server component dashboard built from `GetSummary()`.
 - `app/tournaments/layout.tsx` wraps its routes in `TournamentsDataProvider`. That client context holds the tournament list and exposes `refreshTournaments`, `importTournament` and `deleteTournament`, which show toasts. Get it with `useSharedTournaments()`.
-- Tournament pages (`load`, `pairings`, `schools`) are client components. They fetch from `/api/...` and pick a tournament with `tournament-picker.tsx`. Only tournaments with `loaded: true` can be selected.
+- Tournament tool pages (`pairings`, `schools`, `counts`, `awards`) are client components that fetch from `/api/...`. Each wraps its content in `TournamentTool` (`app/tournaments/tournament-tool.tsx`), which renders the tournament picker (`tournament-picker.tsx`, loaded tournaments only) and the shared Last Updated / Refresh bar. Its child is a render function `(tournament, refreshKey) => ...`. Refresh re-imports the tournament and increments `refreshKey`, so put `refreshKey` in the dependencies of the tool's fetch effect. The chosen tournament lives in `TournamentsDataProvider` (`chosenTournament` / `chooseTournament`), so it stays selected when switching tools. `load` lists all tournaments and does not use `TournamentTool`.
 - `components/ui/*` are shadcn components and may be regenerated. `button.tsx` has a custom `refreshative` variant.
 
 ## Backend (dudosapi)
@@ -84,7 +84,7 @@ The spec at `docs/openapi.yaml` in dudosapi is the source of truth for endpoints
 
 Time fields differ between schemas:
 - `CentralDateTime` fields (`updateTime` on pairings and schools-status) come already formatted in Central, e.g. `2026-09-26 8:18AM`. Display them as-is.
-- `Tournament.updatedTime` is raw UTC (`2026-09-26T13:18:09`). Convert it to Central before showing it, as `formatCentralTime` does in `app/tournaments/counts/event-counts.tsx`.
+- `Tournament.updatedTime` is raw UTC (`2026-09-26T13:18:09`). Convert it to Central before showing it, as `formatCentralTime` does in `app/tournaments/tournament-tool.tsx`.
 
 ## Deployment & access
 

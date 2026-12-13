@@ -1,17 +1,14 @@
 import { EventSchoolCounts, Tournament, TournamentEventSchoolCounts } from "@/app/lib/domain";
 import { useCallback, useEffect, useState } from "react";
-import { useSharedTournaments } from "@/app/tournaments/TournamentsDataProvider";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 interface CountsByEventsProps {
 	tournament: Tournament
+	refreshKey: number
 }
 
-export function CountsByEventsTable({tournament}: CountsByEventsProps) {
-	const {tournaments, importTournament} = useSharedTournaments()
-	const updatedTime = tournaments.find(t => t.id == tournament.id)?.updatedTime ?? tournament.updatedTime
+export function CountsByEventsTable({tournament, refreshKey}: CountsByEventsProps) {
 	const [eventCounts, setEventCounts] = useState<TournamentEventSchoolCounts | null>(null)
 	const refreshEventCounts = useCallback(async () => {
 		const response = await fetch(`/api/tournaments/${tournament.id}/events/schools`)
@@ -23,7 +20,7 @@ export function CountsByEventsTable({tournament}: CountsByEventsProps) {
 
 	useEffect(() => {
 		refreshEventCounts()
-	}, [tournament, refreshEventCounts])
+	}, [refreshEventCounts, refreshKey])
 
 	if (eventCounts == null) {
 		return (
@@ -35,21 +32,6 @@ export function CountsByEventsTable({tournament}: CountsByEventsProps) {
 
 	return (
 		<div>
-			<div className="flex mt-1 ml-1 mr-1">
-				<h2 className="flex text-center items-center justify-center bg-blue-400 w-9/10 rounded-l-lg font-bold">
-					Last Updated: {formatCentralTime(updatedTime)}
-				</h2>
-				<Button
-					className="w-1/10 bg-green-300 rounded-none rounded-r-lg border-0 text-black cursor-pointer"
-					onClick={
-						async () => {
-							await importTournament(tournament.id)
-							await refreshEventCounts()
-						}}>
-					Refresh
-				</Button>
-			</div>
-
 			{eventCounts.events.length == 0 &&
                 <h2 className="mt-4 text-center text-xl font-semibold">No active entries</h2>}
 
@@ -104,21 +86,4 @@ function EventCountsCard({event}: { event: EventSchoolCounts }) {
 			</CardContent>
 		</Card>
 	)
-}
-
-// Tournament.updatedTime is stored as UTC ("2026-09-26T13:18:09"); show it in Central
-// like the backend's updateTime fields ("2026-09-26 8:18AM").
-function formatCentralTime(utcTime: string) {
-	const date = new Date(`${utcTime}Z`)
-	if (!utcTime || isNaN(date.getTime())) {
-		return "Unknown"
-	}
-	const parts = Object.fromEntries(
-		new Intl.DateTimeFormat("en-US", {
-			timeZone: "America/Chicago",
-			year: "numeric", month: "2-digit", day: "2-digit",
-			hour: "numeric", minute: "2-digit", hour12: true,
-		}).formatToParts(date).map(part => [part.type, part.value])
-	)
-	return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}${parts.dayPeriod}`
 }

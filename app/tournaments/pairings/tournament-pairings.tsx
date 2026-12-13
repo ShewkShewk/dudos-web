@@ -3,18 +3,16 @@ import { useCallback, useEffect, useState } from "react";
 import { TournamentPairings } from "@/app/lib/domain";
 import { EventPairingTable, HiddenEventsBar } from "@/app/tournaments/pairings/event-pairings";
 import { useHiddenEvents } from "@/app/tournaments/pairings/use-hidden-events";
-import { useSharedTournaments } from "@/app/tournaments/TournamentsDataProvider";
-import { Button } from "@/components/ui/button";
 
 const PAIRINGS_POLL_INTERVAL_MS = 30_000
 
 interface TournamentPairingsProps {
 	tournament: Tournament
+	refreshKey: number
 	userEmail: string
 }
 
-export function TournamentPairingsTable({tournament, userEmail}: TournamentPairingsProps) {
-	const {refreshTournaments, importTournament} = useSharedTournaments()
+export function TournamentPairingsTable({tournament, refreshKey, userEmail}: TournamentPairingsProps) {
 	const {hiddenEvents, hideEvent, showEvent, showAllEvents} = useHiddenEvents(userEmail, tournament.id)
 	const [tournamentPairings, setTournamentPairings] = useState<TournamentPairings | null>(null)
 	const refreshTournamentPairings = useCallback(async () => {
@@ -27,7 +25,7 @@ export function TournamentPairingsTable({tournament, userEmail}: TournamentPairi
 
 	useEffect(() => {
 		refreshTournamentPairings()
-	}, [tournament])
+	}, [refreshTournamentPairings, refreshKey])
 
 	// Imports run on their own cadence elsewhere; just re-read the latest pairings.
 	useEffect(() => {
@@ -50,22 +48,6 @@ export function TournamentPairingsTable({tournament, userEmail}: TournamentPairi
 
 	return (
 		<div>
-			<div className="flex mt-1 ml-1 mr-1">
-				<h2 className="flex text-center items-center justify-center bg-blue-400 w-9/10 rounded-l-lg font-bold">
-					Last Updated: {tournamentPairings.updateTime}
-				</h2>
-				<Button
-					className="w-1/10 bg-green-300 rounded-none rounded-r-lg border-0 text-black cursor-pointer"
-					onClick={
-						async () => {
-							await importTournament(tournament.id)
-							await refreshTournaments()
-							await refreshTournamentPairings()
-						}}>
-					Refresh
-				</Button>
-			</div>
-
 			{
 				hiddenEventNames.length > 0 &&
                 <HiddenEventsBar hiddenEventNames={hiddenEventNames} onShow={showEvent} onShowAll={showAllEvents}/>

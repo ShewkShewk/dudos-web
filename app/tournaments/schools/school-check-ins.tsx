@@ -1,17 +1,15 @@
 import { Tournament } from "@/app/lib/domain";
 import { useCallback, useEffect, useState } from "react";
 import { TournamentSchoolsStatus } from "@/app/lib/domain";
-import { useSharedTournaments } from "@/app/tournaments/TournamentsDataProvider";
-import { Button } from "@/components/ui/button";
 
 const STATUS_POLL_INTERVAL_MS = 30_000
 
 interface SchoolCheckInsProps {
 	tournament: Tournament
+	refreshKey: number
 }
 
-export function SchoolCheckInsTable({tournament}: SchoolCheckInsProps) {
-	const {refreshTournaments, importTournament} = useSharedTournaments()
+export function SchoolCheckInsTable({tournament, refreshKey}: SchoolCheckInsProps) {
 	const [schoolsStatus, setSchoolsStatus] = useState<TournamentSchoolsStatus | null>(null)
 	const refreshSchoolsStatus = useCallback(async () => {
 		const response = await fetch(`/api/tournaments/${tournament.id}/schools/status`)
@@ -23,7 +21,7 @@ export function SchoolCheckInsTable({tournament}: SchoolCheckInsProps) {
 
 	useEffect(() => {
 		refreshSchoolsStatus()
-	}, [tournament, refreshSchoolsStatus])
+	}, [refreshSchoolsStatus, refreshKey])
 
 	// Imports run on their own cadence elsewhere; just re-read the latest status.
 	useEffect(() => {
@@ -50,21 +48,6 @@ export function SchoolCheckInsTable({tournament}: SchoolCheckInsProps) {
 
 	return (
 		<div>
-			<div className="flex mt-1 ml-1 mr-1">
-				<h2 className="flex text-center items-center justify-center bg-blue-400 w-9/10 rounded-l-lg font-bold">
-					Last Updated: {schoolsStatus.updateTime}
-				</h2>
-				<Button
-					className="w-1/10 bg-green-300 rounded-none rounded-r-lg border-0 text-black cursor-pointer"
-					onClick={
-						async () => {
-							await importTournament(tournament.id)
-							await refreshSchoolsStatus()
-						}}>
-					Refresh
-				</Button>
-			</div>
-
 			<div className="grid grid-cols-2 gap-2 mt-2 mx-1">
 				<div className="flex flex-col">
 					<div className="bg-red-400 text-center font-bold py-1 rounded-t-lg">

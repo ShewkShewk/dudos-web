@@ -49,6 +49,7 @@ const reports: Record<AwardsReport, {
 
 interface AwardEventsProps {
 	tournament: Tournament
+	refreshKey: number
 }
 
 function availableCount(event: Event, type: AwardType) {
@@ -96,7 +97,7 @@ function downloadPdf(pdf: Blob, fileName: string) {
 	setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-export function AwardEventsTable({tournament}: AwardEventsProps) {
+export function AwardEventsTable({tournament, refreshKey}: AwardEventsProps) {
 	const [events, setEvents] = useState<Event[] | null>(null)
 	const [awardCounts, setAwardCounts] = useState<Record<AwardType, Record<number, string>>>({speaker: {}, entry: {}})
 	// Events included in the reports. Every event with awards starts selected. A selected event goes
@@ -121,7 +122,7 @@ export function AwardEventsTable({tournament}: AwardEventsProps) {
 
 	useEffect(() => {
 		refreshEvents()
-	}, [tournament, refreshEvents])
+	}, [refreshEvents, refreshKey])
 
 	if (events == null) {
 		return (

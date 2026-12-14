@@ -1,6 +1,7 @@
 import { GetStudentParticipationReport } from "@/app/lib/client";
 import { auth } from "@/auth";
 import { activeTournamentsOnly, buildParticipationCsv } from "@/app/reports/student-participation/participation-csv";
+import { centralDate, csvDownloadHeaders } from "@/app/lib/csv";
 
 import { NextRequest } from 'next/server';
 
@@ -18,12 +19,6 @@ export async function GET(request: NextRequest) {
 
 	const report = await GetStudentParticipationReport()
 	const students = active == "true" ? activeTournamentsOnly(report) : report
-	const date = new Intl.DateTimeFormat("en-CA", {timeZone: "America/Chicago"}).format(new Date())
-	const fileName = `Student Participation${active == "true" ? " (Active)" : ""} - ${date}.csv`
-	return new Response(buildParticipationCsv(students), {
-		headers: {
-			"Content-Type": "text/csv; charset=utf-8",
-			"Content-Disposition": `attachment; filename="${fileName}"`,
-		},
-	})
+	const fileName = `Student Participation${active == "true" ? " (Active)" : ""} - ${centralDate()}.csv`
+	return new Response(buildParticipationCsv(students), {headers: csvDownloadHeaders(fileName)})
 }

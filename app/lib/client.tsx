@@ -7,6 +7,7 @@ import {
 	StudentParticipationReport,
 	Summary,
 	Tournament,
+	TournamentActiveStudent,
 	TournamentEventSchoolCounts,
 	TournamentPairings,
 	TournamentSchoolResult,
@@ -65,4 +66,19 @@ export async function GetSummary(): Promise<Summary> {
 
 export async function GetStudentParticipationReport(): Promise<StudentParticipationReport[]> {
 	return apiRequest<StudentParticipationReport[]>(`/reports/students/participation`, {method: "GET"})
+}
+
+// Ordered by school name, then last name, first name and Tabroom id. Each student appears once.
+export async function GetTournamentActiveStudents(tournamentId: string): Promise<TournamentActiveStudent[]> {
+	return apiRequest<TournamentActiveStudent[]>(`/tournaments/${tournamentId}/reports/students/active`, {method: "GET"})
+}
+
+// Looks up district ids in Tabroom for the tournament's students, one request per student, so it can
+// take a long time. force re-checks students that already have one. Returns 200 even when some
+// schools were skipped; 502 when Tabroom rejected the login.
+export async function SyncTournamentStudentDistrictIds(tournamentId: number, force: boolean) {
+	return apiRequest(`/tournaments/${tournamentId}/students/district-ids/sync`, {
+		method: "POST",
+		params: force ? {force: "true"} : {},
+	})
 }

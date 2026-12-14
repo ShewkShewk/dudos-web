@@ -1,4 +1,5 @@
 import { StudentParticipationReport } from "@/app/lib/domain";
+import { toCsv } from "@/app/lib/csv";
 
 // Builds the student participation CSV: one row per student, in the order given, followed by one
 // column per tournament any student attended, ordered by tournament id. A tournament cell is "X"
@@ -30,8 +31,7 @@ export function buildParticipationCsv(students: StudentParticipationReport[]): s
 		]
 	})
 
-	// The BOM makes Excel read the file as UTF-8, so accented names display correctly.
-	return "﻿" + [header, ...rows].map(row => row.map(escapeCsvField).join(",")).join("\r\n") + "\r\n"
+	return toCsv([header, ...rows])
 }
 
 // The tournament's name, or its id when it has no stored name. A name shared by more than one
@@ -43,13 +43,6 @@ function tournamentHeader(id: number, tournamentNames: Map<number, string>): str
 	}
 	const shared = [...tournamentNames.values()].filter(other => other == name).length > 1
 	return shared ? `${name} (${id})` : name
-}
-
-function escapeCsvField(value: string): string {
-	if (/[",\r\n]/.test(value)) {
-		return `"${value.replace(/"/g, '""')}"`
-	}
-	return value
 }
 
 // Keeps only the tournaments where the student is marked active, and recounts tournamentCount to

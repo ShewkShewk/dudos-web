@@ -67,6 +67,10 @@ export const data = {
 				{
 					title: "Awards",
 					url: "/tournaments/awards"
+				},
+				{
+					title: "Active Students",
+					url: "/tournaments/active-students"
 				}
 			],
 		},

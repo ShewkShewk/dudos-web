@@ -130,3 +130,16 @@ export type TournamentParticipationEntry = {
 	tournamentName: string;
 	active: boolean;
 }
+
+export type TournamentActiveStudent = {
+	tabroomId: number;
+	// null until a district id sync has filled it in.
+	districtId: string | null;
+	firstName: string;
+	// "" when the student has no middle name.
+	middleName: string;
+	lastName: string;
+	// The student's current school, which can differ from the school they competed for in this
+	// tournament. "" when the school has no stored name.
+	schoolName: string;
+}

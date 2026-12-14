@@ -57,7 +57,8 @@ The school check-ins commit (`4852c94`) is the reference example:
 - `app/page.tsx`: a server component dashboard built from `GetSummary()`.
 - `app/tournaments/layout.tsx` wraps its routes in `TournamentsDataProvider`. That client context holds the tournament list and exposes `refreshTournaments`, `importTournament` and `deleteTournament`, which show toasts. Get it with `useSharedTournaments()`.
 - Tournament tool pages (`pairings`, `schools`, `counts`, `awards`) are client components that fetch from `/api/...`. Each wraps its content in `TournamentTool` (`app/tournaments/tournament-tool.tsx`), which renders the tournament picker (`tournament-picker.tsx`, loaded tournaments only) and the shared Last Updated / Refresh bar. Its child is a render function `(tournament, refreshKey) => ...`. Refresh re-imports the tournament and increments `refreshKey`, so put `refreshKey` in the dependencies of the tool's fetch effect. The chosen tournament lives in `TournamentsDataProvider` (`chosenTournament` / `chooseTournament`), so it stays selected when switching tools. `load` lists all tournaments and does not use `TournamentTool`.
-- `components/ui/*` are shadcn components and may be regenerated. `button.tsx` has a custom `refreshative` variant.
+- `components/ui/*` are shadcn components and may be regenerated. `button.tsx` has a custom `refreshative` variant. When adding a component, run `pnpm dlx shadcn@latest add <name> --dry-run` first. The CLI currently wants to overwrite `button.tsx` (never let it: that loses the variant) and writes `import { cn } from "cn"` plus an npm `cn` dependency. Use `--view` to get the file and change that import to `@/lib/utils`.
+- CSV downloads are route handlers that build the file with `toCsv` and return it with `csvDownloadHeaders` (both in `app/lib/csv.ts`).
 
 ## Backend (dudosapi)
 

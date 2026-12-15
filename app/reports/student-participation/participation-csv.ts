@@ -4,6 +4,7 @@ import { toCsv } from "@/app/lib/csv";
 // Builds the student participation CSV: one row per student, in the order given, followed by one
 // column per tournament any student attended, ordered by tournament id. A tournament cell is "X"
 // when the student was entered in that tournament and empty otherwise. Active status is ignored.
+// district_id is empty for students not yet synced.
 export function buildParticipationCsv(students: StudentParticipationReport[]): string {
 	const tournamentNames = new Map<number, string>()
 	for (const student of students) {
@@ -16,6 +17,7 @@ export function buildParticipationCsv(students: StudentParticipationReport[]): s
 	const header = [
 		"student_first_name",
 		"student_last_name",
+		"district_id",
 		"school_name",
 		"tournament_count",
 		...tournamentIds.map(id => tournamentHeader(id, tournamentNames)),
@@ -25,6 +27,7 @@ export function buildParticipationCsv(students: StudentParticipationReport[]): s
 		return [
 			student.studentFirstName,
 			student.studentLastName,
+			student.districtId ?? "",
 			student.schoolName,
 			String(student.tournamentCount),
 			...tournamentIds.map(id => attended.has(id) ? "X" : ""),

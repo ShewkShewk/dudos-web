@@ -120,6 +120,7 @@ export type StudentParticipationReport = {
 	studentId: number;
 	studentFirstName: string;
 	studentLastName: string;
+	districtId: string | null;
 	schoolName: string;
 	tournamentCount: number;
 	tournaments: TournamentParticipationEntry[];

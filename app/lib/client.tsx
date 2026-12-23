@@ -3,6 +3,7 @@ import apiRequest from "@/app/lib/auth";
 import {
 	EntryAward,
 	Event,
+	School,
 	SpeakerAward,
 	StudentParticipationReport,
 	Summary,
@@ -62,6 +63,12 @@ export async function GetEntryAwards(tournamentId: string, eventId: string, limi
 
 export async function GetSummary(): Promise<Summary> {
 	return apiRequest<Summary>(`/summary`, {method: "GET"})
+}
+
+// Every school, ordered by name, including ones with no remaining tournament (both counts 0).
+// Unnamed schools ("") sort last.
+export async function GetSchools(): Promise<School[]> {
+	return apiRequest<School[]>(`/schools`, {method: "GET"})
 }
 
 export async function GetStudentParticipationReport(): Promise<StudentParticipationReport[]> {

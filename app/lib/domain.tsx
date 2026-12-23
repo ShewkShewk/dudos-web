@@ -144,3 +144,13 @@ export type TournamentActiveStudent = {
 	// tournament. "" when the school has no stored name.
 	schoolName: string;
 }
+
+export type School = {
+	id: number;
+	// "" when the school has no stored name.
+	name: string;
+	// Imported tournaments the school checked in to. Global, not scoped to one tournament.
+	tournamentCount: number;
+	// Students currently attributed to the school across every imported tournament.
+	studentCount: number;
+}

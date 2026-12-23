@@ -42,6 +42,10 @@ export const data = {
 					title: "Tournaments",
 					url: "/tournaments/load",
 				},
+				{
+					title: "Schools",
+					url: "/schools",
+				},
 			],
 		},
 		{

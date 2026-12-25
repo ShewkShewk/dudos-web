@@ -106,4 +106,4 @@ Set these in `.env.local` (never commit it or print its values):
 - Route handler `params` is a `Promise` (Next 15+): `const { id } = await params`.
 - Use `@/` absolute imports rather than relative paths.
 - When you create a new file during a session, `git add` it by its path right away. Never use `git add .` or `git add -A`: the working tree has untracked files that must stay out of git, such as `.env.local`. Staging is not committing; still commit only when asked.
-- Commit messages are short imperative sentences, e.g. "Add school check in functionality".
+- Commit messages use Conventional Commits: `type(optional scope): short imperative description`, e.g. `feat(schools): add school check-in`. Older commits don't follow this; don't copy their style.

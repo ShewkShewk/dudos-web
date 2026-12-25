@@ -4,6 +4,7 @@ import {
 	EntryAward,
 	Event,
 	School,
+	SchoolStudent,
 	SpeakerAward,
 	StudentParticipationReport,
 	Summary,
@@ -69,6 +70,12 @@ export async function GetSummary(): Promise<Summary> {
 // Unnamed schools ("") sort last.
 export async function GetSchools(): Promise<School[]> {
 	return apiRequest<School[]>(`/schools`, {method: "GET"})
+}
+
+// Every student currently attributed to the school, with or without an active entry. Ordered by last
+// name, first name, then Tabroom id. 404 when the school isn't stored.
+export async function GetSchoolStudents(schoolId: number): Promise<SchoolStudent[]> {
+	return apiRequest<SchoolStudent[]>(`/schools/${schoolId}/students`, {method: "GET"})
 }
 
 export async function GetStudentParticipationReport(): Promise<StudentParticipationReport[]> {

@@ -154,3 +154,20 @@ export type School = {
 	// Students currently attributed to the school across every imported tournament.
 	studentCount: number;
 }
+
+// Free-form. districtId is the only key the backend itself uses; it is absent when unset.
+export type StudentMetadata = {
+	districtId?: string;
+	[key: string]: unknown;
+}
+
+export type SchoolStudent = {
+	tabroomId: number;
+	firstName: string;
+	// "" when the student has no middle name.
+	middleName: string;
+	lastName: string;
+	gradYear: number;
+	// null when no metadata is stored.
+	metadata: StudentMetadata | null;
+}

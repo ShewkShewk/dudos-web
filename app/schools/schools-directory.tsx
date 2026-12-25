@@ -1,18 +1,17 @@
 "use client"
 
 import { useMemo, useState } from "react";
-import { ArrowDownIcon, ArrowUpIcon, ChevronLeftIcon, ChevronRightIcon, SearchIcon } from "lucide-react";
+import Link from "next/link";
+import { ArrowDownIcon, ArrowUpIcon, SearchIcon } from "lucide-react";
 import { School } from "@/app/lib/domain";
+import { UNNAMED_SCHOOL } from "@/app/schools/unnamed-school";
 import { StatCard } from "@/components/stat-card";
-import { Button } from "@/components/ui/button";
+import { PAGE_SIZE, TablePager } from "@/components/table-pager";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 type SortKey = "name" | "tournamentCount" | "studentCount"
 type Sort = { key: SortKey, ascending: boolean }
-
-const UNNAMED_SCHOOL = "(Unnamed school)"
-const PAGE_SIZE = 15
 
 // Unnamed schools ("") always sort after named ones, matching the backend's order.
 function compareNames(a: School, b: School) {
@@ -125,10 +124,16 @@ export function SchoolsDirectory({schools}: { schools: School[] }) {
 								</TableCell>
 							</TableRow>
 						) : pageSchools.map(school => (
-							<TableRow key={school.id}>
+							<TableRow key={school.id} className="relative">
 								<TableCell
 									className={school.name == "" ? "italic text-muted-foreground" : "font-medium"}>
-									{school.name || UNNAMED_SCHOOL}
+									{/* The link's ::after covers the row, so clicking anywhere on it opens the school. */}
+									<Link
+										href={`/schools/${school.id}`}
+										className="after:absolute after:inset-0 hover:underline"
+									>
+										{school.name || UNNAMED_SCHOOL}
+									</Link>
 								</TableCell>
 								<TableCell className="text-right tabular-nums">{school.tournamentCount}</TableCell>
 								<TableCell className="text-right tabular-nums">{school.studentCount}</TableCell>
@@ -145,29 +150,7 @@ export function SchoolsDirectory({schools}: { schools: School[] }) {
 						(visible.length == schools.length ? " schools." : ` matching schools (${schools.length} total).`)}
 					{" "}Counts cover every imported tournament.
 				</p>
-				<div className="flex items-center gap-2">
-					<Button
-						variant="outline"
-						size="sm"
-						onClick={() => setPage(currentPage - 1)}
-						disabled={currentPage == 0}
-					>
-						<ChevronLeftIcon data-icon="inline-start"/>
-						Previous
-					</Button>
-					<span className="text-sm tabular-nums">
-						Page {currentPage + 1} of {pageCount}
-					</span>
-					<Button
-						variant="outline"
-						size="sm"
-						onClick={() => setPage(currentPage + 1)}
-						disabled={currentPage >= pageCount - 1}
-					>
-						Next
-						<ChevronRightIcon data-icon="inline-end"/>
-					</Button>
-				</div>
+				<TablePager page={currentPage} pageCount={pageCount} onPageChange={setPage}/>
 			</div>
 		</div>
 	)

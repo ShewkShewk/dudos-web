@@ -10,11 +10,16 @@ import {
 	BreadcrumbSeparator
 } from "@/components/ui/breadcrumb";
 
+// True for the item's own page and anything nested under it, e.g. /schools/123 for /schools.
+function isWithin(pathname: string, url: string) {
+	return pathname == url || pathname.startsWith(`${url}/`)
+}
+
 // Shows the sidebar location of the current page, e.g. "Tournament Tools / Pairings".
 export function AppBreadcrumb() {
 	const pathname = usePathname()
-	const section = data.navMain.find(section => section.items.some(item => item.url == pathname))
-	const page = section?.items.find(item => item.url == pathname)
+	const section = data.navMain.find(section => section.items.some(item => isWithin(pathname, item.url)))
+	const page = section?.items.find(item => isWithin(pathname, item.url))
 
 	return (
 		<Breadcrumb>

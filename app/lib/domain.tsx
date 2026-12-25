@@ -168,6 +168,9 @@ export type SchoolStudent = {
 	middleName: string;
 	lastName: string;
 	gradYear: number;
+	// Imported tournaments where the student has an active entry. Student.tournaments and the
+	// participation report also include ones with no active entry, so their counts can be higher.
+	tournamentCount: number;
 	// null when no metadata is stored.
 	metadata: StudentMetadata | null;
 }

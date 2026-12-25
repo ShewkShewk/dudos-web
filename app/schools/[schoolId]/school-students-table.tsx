@@ -61,12 +61,13 @@ export function SchoolStudentsTable({students}: { students: SchoolStudent[] }) {
 							<TableHead>Name</TableHead>
 							<TableHead>Grad Year</TableHead>
 							<TableHead>District ID</TableHead>
+							<TableHead className="text-right">Tournaments</TableHead>
 						</TableRow>
 					</TableHeader>
 					<TableBody>
 						{visible.length == 0 ? (
 							<TableRow>
-								<TableCell colSpan={3} className="py-6 text-center text-muted-foreground">
+								<TableCell colSpan={4} className="py-6 text-center text-muted-foreground">
 									{students.length == 0 ? "No students for this school." : "No students match your search."}
 								</TableCell>
 							</TableRow>
@@ -83,6 +84,7 @@ export function SchoolStudentsTable({students}: { students: SchoolStudent[] }) {
 								</TableCell>
 								<TableCell className="tabular-nums">{student.gradYear}</TableCell>
 								<TableCell className="tabular-nums">{student.metadata?.districtId ?? "—"}</TableCell>
+								<TableCell className="text-right tabular-nums">{student.tournamentCount}</TableCell>
 							</TableRow>
 						))}
 					</TableBody>

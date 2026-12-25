@@ -1,1 +1,7 @@
 next-env.d.ts
+.env.local
+node_modules/
+.next/
+.idea/
+.DS_Store
+tsconfig.tsbuildinfo

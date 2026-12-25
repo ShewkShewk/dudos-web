@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { SearchIcon } from "lucide-react";
 import { SchoolStudent } from "@/app/lib/domain";
 import { PAGE_SIZE, TablePager } from "@/components/table-pager";
@@ -70,8 +71,16 @@ export function SchoolStudentsTable({students}: { students: SchoolStudent[] }) {
 								</TableCell>
 							</TableRow>
 						) : pageStudents.map(student => (
-							<TableRow key={student.tabroomId}>
-								<TableCell className="font-medium">{formatName(student)}</TableCell>
+							<TableRow key={student.tabroomId} className="relative">
+								<TableCell className="font-medium">
+									{/* The link's ::after covers the row, so clicking anywhere on it opens the student. */}
+									<Link
+										href={`/students/${student.tabroomId}`}
+										className="after:absolute after:inset-0 hover:underline"
+									>
+										{formatName(student)}
+									</Link>
+								</TableCell>
 								<TableCell className="tabular-nums">{student.gradYear}</TableCell>
 								<TableCell className="tabular-nums">{student.metadata?.districtId ?? "—"}</TableCell>
 							</TableRow>

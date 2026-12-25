@@ -171,3 +171,19 @@ export type SchoolStudent = {
 	// null when no metadata is stored.
 	metadata: StudentMetadata | null;
 }
+
+export type Student = {
+	tabroomId: number;
+	firstName: string;
+	// "" when the student has no middle name.
+	middleName: string;
+	lastName: string;
+	gradYear: number;
+	// The student's current school. schoolName is "" when it has no stored name.
+	schoolId: number;
+	schoolName: string;
+	// null when no metadata is stored.
+	metadata: StudentMetadata | null;
+	// Every imported tournament the student was entered in, even with no active entry there.
+	tournaments: TournamentParticipationEntry[];
+}

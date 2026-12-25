@@ -6,6 +6,7 @@ import {
 	School,
 	SchoolStudent,
 	SpeakerAward,
+	Student,
 	StudentParticipationReport,
 	Summary,
 	Tournament,
@@ -76,6 +77,11 @@ export async function GetSchools(): Promise<School[]> {
 // name, first name, then Tabroom id. 404 when the school isn't stored.
 export async function GetSchoolStudents(schoolId: number): Promise<SchoolStudent[]> {
 	return apiRequest<SchoolStudent[]>(`/schools/${schoolId}/students`, {method: "GET"})
+}
+
+// Tournaments are ordered by start date, undated ones last. 404 when the student isn't stored.
+export async function GetStudent(studentId: string): Promise<Student> {
+	return apiRequest<Student>(`/students/${studentId}`, {method: "GET"})
 }
 
 export async function GetStudentParticipationReport(): Promise<StudentParticipationReport[]> {

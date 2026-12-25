@@ -156,8 +156,10 @@ export type School = {
 }
 
 // Free-form. districtId is the only key the backend itself uses; it is absent when unset.
+// bear_given is set by this app: only true means the student has a bear.
 export type StudentMetadata = {
 	districtId?: string;
+	bear_given?: boolean;
 	[key: string]: unknown;
 }
 

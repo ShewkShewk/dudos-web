@@ -7,6 +7,7 @@ import {
 	SchoolStudent,
 	SpeakerAward,
 	Student,
+	StudentMetadata,
 	StudentParticipationReport,
 	Summary,
 	Tournament,
@@ -82,6 +83,12 @@ export async function GetSchoolStudents(schoolId: number): Promise<SchoolStudent
 // Tournaments are ordered by start date, undated ones last. 404 when the student isn't stored.
 export async function GetStudent(studentId: string): Promise<Student> {
 	return apiRequest<Student>(`/students/${studentId}`, {method: "GET"})
+}
+
+// Sets each key in changes and leaves the student's other metadata alone. Creates the metadata if
+// there is none. Returns the whole document after the change.
+export async function PatchStudentMetadata(studentId: number, changes: Partial<StudentMetadata>): Promise<StudentMetadata> {
+	return apiRequest<StudentMetadata>(`/students/${studentId}/metadata`, {method: "PATCH", data: changes})
 }
 
 export async function GetStudentParticipationReport(): Promise<StudentParticipationReport[]> {

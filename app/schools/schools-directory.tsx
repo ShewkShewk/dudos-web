@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowDownIcon, ArrowUpIcon, SearchIcon } from "lucide-react";
 import { School } from "@/app/lib/domain";
 import { UNNAMED_SCHOOL } from "@/app/schools/unnamed-school";
-import { StatCard } from "@/components/stat-card";
 import { PAGE_SIZE, TablePager } from "@/components/table-pager";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -50,8 +49,6 @@ export function SchoolsDirectory({schools}: { schools: School[] }) {
 	const pageStart = currentPage * PAGE_SIZE
 	const pageSchools = visible.slice(pageStart, pageStart + PAGE_SIZE)
 
-	const activeCount = schools.filter(school => school.tournamentCount > 0).length
-
 	// Names start ascending; counts start descending, since the biggest schools are usually wanted first.
 	const toggleSort = (key: SortKey) => {
 		setPage(0)
@@ -77,20 +74,7 @@ export function SchoolsDirectory({schools}: { schools: School[] }) {
 
 	return (
 		<div className="flex flex-col gap-6 p-6">
-			<div className="grid gap-6 sm:grid-cols-2">
-				<StatCard
-					label="Active Schools"
-					value={activeCount}
-					description="Schools checked in to at least one imported tournament"
-					color="blue"
-				/>
-				<StatCard
-					label="Total Schools"
-					value={schools.length}
-					description="Every school from any imported tournament"
-					color="violet"
-				/>
-			</div>
+			<h1 className="text-center text-2xl font-semibold">School Search</h1>
 
 			<div className="relative max-w-sm">
 				<SearchIcon

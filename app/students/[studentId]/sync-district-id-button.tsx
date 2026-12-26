@@ -1,9 +1,11 @@
 "use client"
 
 import { useTransition } from "react";
+import { RefreshCwIcon } from "lucide-react";
 import { toast } from "sonner";
 import { SyncDistrictIdResult, syncStudentDistrictIdAction } from "@/app/students/actions";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const syncErrors: Record<Exclude<SyncDistrictIdResult, { ok: true }>["reason"], string> = {
 	noDistrictId: "Tabroom has no district ID for this student.",
@@ -44,15 +46,21 @@ export function SyncDistrictIdButton({studentId, districtId}: SyncDistrictIdButt
 		}
 	})
 
-	const label = districtId ? "Re-sync District ID" : "Sync District ID"
+	const action = districtId ? "Re-sync district ID from Tabroom" : "Sync district ID from Tabroom"
 
 	return (
 		<Button
-			className="w-full cursor-pointer bg-violet-600 text-white hover:bg-violet-700"
+			variant={districtId ? "default" : "outline"}
+			size="lg"
+			className={cn("cursor-pointer tabular-nums", districtId && "bg-green-600 text-white hover:bg-green-700")}
 			disabled={syncing}
+			aria-busy={syncing}
+			title={action}
 			onClick={sync}
 		>
-			{syncing ? "Syncing..." : label}
+			{districtId ? `District ID: ${districtId}` : "No District ID"}
+			<RefreshCwIcon className={cn(syncing && "animate-spin")} aria-hidden/>
+			<span className="sr-only">{syncing ? "Syncing..." : action}</span>
 		</Button>
 	)
 }

@@ -30,7 +30,7 @@ export function BearButton({studentId, bearGiven}: BearButtonProps) {
 	return (
 		<Button
 			size="lg"
-			className={cn("mx-auto mt-2 cursor-pointer text-white",
+			className={cn("cursor-pointer text-white",
 				bearGiven ? "bg-red-600 hover:bg-red-700" : "bg-blue-600 hover:bg-blue-700")}
 			disabled={saving}
 			onClick={save}

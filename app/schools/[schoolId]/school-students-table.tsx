@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react";
+import { ReactNode, useMemo, useState } from "react";
 import Link from "next/link";
 import { SearchIcon } from "lucide-react";
 import { SchoolStudent } from "@/app/lib/domain";
@@ -21,8 +21,14 @@ function matches(student: SchoolStudent, words: string[]) {
 	return words.every(word => text.includes(word))
 }
 
+interface SchoolStudentsTableProps {
+	students: SchoolStudent[]
+	// Shown beside the search box.
+	actions?: ReactNode
+}
+
 // Students are shown in the backend's order: last name, first name, then Tabroom id.
-export function SchoolStudentsTable({students}: { students: SchoolStudent[] }) {
+export function SchoolStudentsTable({students, actions}: SchoolStudentsTableProps) {
 	const [query, setQuery] = useState("")
 	const [page, setPage] = useState(0)
 
@@ -39,19 +45,22 @@ export function SchoolStudentsTable({students}: { students: SchoolStudent[] }) {
 
 	return (
 		<>
-			<div className="relative w-full max-w-sm">
-				<SearchIcon
-					className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"/>
-				<Input
-					value={query}
-					onChange={event => {
-						setQuery(event.target.value)
-						setPage(0)
-					}}
-					placeholder="Search by name or district ID"
-					aria-label="Search students"
-					className="pl-8"
-				/>
+			<div className="flex flex-wrap items-center justify-between gap-3">
+				<div className="relative w-full max-w-sm">
+					<SearchIcon
+						className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"/>
+					<Input
+						value={query}
+						onChange={event => {
+							setQuery(event.target.value)
+							setPage(0)
+						}}
+						placeholder="Search by name or district ID"
+						aria-label="Search students"
+						className="pl-8"
+					/>
+				</div>
+				{actions}
 			</div>
 
 			<div className="rounded-lg border">

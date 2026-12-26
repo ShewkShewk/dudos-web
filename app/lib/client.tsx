@@ -91,6 +91,13 @@ export async function PatchStudentMetadata(studentId: number, changes: Partial<S
 	return apiRequest<StudentMetadata>(`/students/${studentId}/metadata`, {method: "PATCH", data: changes})
 }
 
+// Looks the student up in Tabroom and overwrites their stored district id. Returns the whole metadata
+// document after the change. Any failure leaves the stored id as it was: 404 when the student isn't
+// stored or Tabroom has no district id for them, 502 when the Tabroom lookup failed.
+export async function SyncStudentDistrictId(studentId: number): Promise<StudentMetadata> {
+	return apiRequest<StudentMetadata>(`/students/${studentId}/district-id/sync`, {method: "POST"})
+}
+
 export async function GetStudentParticipationReport(): Promise<StudentParticipationReport[]> {
 	return apiRequest<StudentParticipationReport[]>(`/reports/students/participation`, {method: "GET"})
 }

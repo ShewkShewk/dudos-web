@@ -6,6 +6,7 @@ import { Student } from "@/app/lib/domain";
 import { UNNAMED_SCHOOL } from "@/app/schools/unnamed-school";
 import { BearButton } from "@/app/students/[studentId]/bear-button";
 import { StudentTournamentsTable } from "@/app/students/[studentId]/student-tournaments-table";
+import { SyncDistrictIdButton } from "@/app/students/[studentId]/sync-district-id-button";
 import { StatCard } from "@/components/stat-card";
 
 // null when the backend has no such student (404) or rejects the id as invalid (400).
@@ -48,19 +49,22 @@ export default async function Page({params}: { params: Promise<{ studentId: stri
 				</p>
 				<BearButton studentId={student.tabroomId} bearGiven={student.metadata?.bear_given === true}/>
 			</div>
-			<div className="grid gap-6 sm:grid-cols-2">
+			<div className="grid items-start gap-6 sm:grid-cols-2">
 				<StatCard
 					label="Tournaments"
 					value={student.tournaments.length}
 					description="Imported tournaments this student was entered in"
 					color="blue"
 				/>
-				<StatCard
-					label="District ID"
-					value={student.metadata?.districtId ?? "—"}
-					description={student.metadata?.districtId ? "From the student's stored metadata" : "No district ID yet"}
-					color="violet"
-				/>
+				<div className="flex flex-col gap-3">
+					<StatCard
+						label="District ID"
+						value={student.metadata?.districtId ?? "—"}
+						description={student.metadata?.districtId ? "From the student's stored metadata" : "No district ID yet"}
+						color="violet"
+					/>
+					<SyncDistrictIdButton studentId={student.tabroomId} districtId={student.metadata?.districtId}/>
+				</div>
 			</div>
 			<StudentTournamentsTable tournaments={student.tournaments}/>
 		</div>

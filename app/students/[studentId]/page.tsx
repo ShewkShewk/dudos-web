@@ -4,6 +4,7 @@ import { ArrowLeftIcon } from "lucide-react";
 import { GetStudent } from "@/app/lib/client";
 import { Student } from "@/app/lib/domain";
 import { UNNAMED_SCHOOL } from "@/app/schools/unnamed-school";
+import { BearButton } from "@/app/students/[studentId]/bear-button";
 import { StudentTournamentsTable } from "@/app/students/[studentId]/student-tournaments-table";
 import { StatCard } from "@/components/stat-card";
 
@@ -45,6 +46,7 @@ export default async function Page({params}: { params: Promise<{ studentId: stri
 				<p className="text-center text-muted-foreground">
 					{schoolName} · Class of {student.gradYear}
 				</p>
+				<BearButton studentId={student.tabroomId} bearGiven={student.metadata?.bear_given === true}/>
 			</div>
 			<div className="grid gap-6 sm:grid-cols-2">
 				<StatCard

@@ -3,8 +3,13 @@ import { notFound } from "next/navigation";
 import { ArrowLeftIcon } from "lucide-react";
 import { GetSchools, GetSchoolStudents } from "@/app/lib/client";
 import { SchoolStudentsTable } from "@/app/schools/[schoolId]/school-students-table";
+import { SyncDistrictIdsButtons } from "@/app/schools/[schoolId]/sync-district-ids-buttons";
 import { UNNAMED_SCHOOL } from "@/app/schools/unnamed-school";
 import { StatCard } from "@/components/stat-card";
+
+// The district id sync runs as a server action on this page, which gets the page's time limit. It makes
+// one Tabroom request per student, so a large school can take a while.
+export const maxDuration = 300
 
 export default async function Page({params}: { params: Promise<{ schoolId: string }> }) {
 	const {schoolId} = await params
@@ -41,7 +46,17 @@ export default async function Page({params}: { params: Promise<{ schoolId: strin
 					color="violet"
 				/>
 			</div>
-			<SchoolStudentsTable students={students}/>
+			<SchoolStudentsTable
+				students={students}
+				actions={
+					<SyncDistrictIdsButtons
+						schoolId={school.id}
+						schoolName={school.name || UNNAMED_SCHOOL}
+						studentCount={students.length}
+						missingCount={students.filter(student => !student.metadata?.districtId).length}
+					/>
+				}
+			/>
 		</div>
 	)
 }

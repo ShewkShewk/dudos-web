@@ -80,6 +80,16 @@ export async function GetSchoolStudents(schoolId: number): Promise<SchoolStudent
 	return apiRequest<SchoolStudent[]>(`/schools/${schoolId}/students`, {method: "GET"})
 }
 
+// Looks up district ids in Tabroom for the school's current students, one request per student. force
+// re-checks students that already have one. Students with no id in Tabroom are not an error. 502 when
+// any lookup failed: the sync stops early, but ids fetched before that are saved.
+export async function SyncSchoolStudentDistrictIds(schoolId: number, force: boolean) {
+	return apiRequest(`/schools/${schoolId}/students/district-ids/sync`, {
+		method: "POST",
+		params: force ? {force: "true"} : {},
+	})
+}
+
 // Tournaments are ordered by start date, undated ones last. 404 when the student isn't stored.
 export async function GetStudent(studentId: string): Promise<Student> {
 	return apiRequest<Student>(`/students/${studentId}`, {method: "GET"})

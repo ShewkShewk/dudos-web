@@ -83,7 +83,7 @@ export const data = {
 			),
 			items: [
 				{
-					title: "Schools",
+					title: "School Search",
 					url: "/schools",
 				},
 				{

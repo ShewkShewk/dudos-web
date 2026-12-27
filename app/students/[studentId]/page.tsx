@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeftIcon } from "lucide-react";
 import { GetStudent } from "@/app/lib/client";
 import { Student } from "@/app/lib/domain";
 import { UNNAMED_SCHOOL } from "@/app/schools/unnamed-school";
@@ -35,16 +34,12 @@ export default async function Page({params}: { params: Promise<{ studentId: stri
 	return (
 		<div className="flex flex-col gap-6 p-6">
 			<div className="flex flex-col gap-2">
-				<Link
-					href={`/schools/${student.schoolId}`}
-					className="inline-flex w-fit items-center gap-1 text-sm text-muted-foreground hover:underline"
-				>
-					<ArrowLeftIcon className="size-4"/>
-					{schoolName}
-				</Link>
 				<h1 className="text-center text-3xl font-bold italic tracking-tight">{name}</h1>
 				<p className="text-center text-muted-foreground">
-					{schoolName} · Class of {student.gradYear}
+					<Link href={`/schools/${student.schoolId}`} className="text-blue-600 italic underline underline-offset-4 hover:text-blue-700">
+						{schoolName}
+					</Link>
+					{" "}· Class of {student.gradYear}
 				</p>
 				<div className="mt-2 flex flex-wrap items-center justify-center gap-3">
 					<SyncDistrictIdButton studentId={student.tabroomId} districtId={student.metadata?.districtId}/>

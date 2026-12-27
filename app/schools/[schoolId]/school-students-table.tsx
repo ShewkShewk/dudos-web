@@ -4,14 +4,10 @@ import { ReactNode, useMemo, useState } from "react";
 import Link from "next/link";
 import { SearchIcon } from "lucide-react";
 import { SchoolStudent } from "@/app/lib/domain";
+import { formatName } from "@/app/students/format-name";
 import { PAGE_SIZE, TablePager } from "@/components/table-pager";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-
-function formatName(student: SchoolStudent) {
-	const givenNames = [student.firstName, student.middleName].filter(name => name != "").join(" ")
-	return [student.lastName, givenNames].filter(name => name != "").join(", ")
-}
 
 // Every word must appear in the name or district id, so "Ana Moss" and "Moss, Ana" both match.
 function matches(student: SchoolStudent, words: string[]) {

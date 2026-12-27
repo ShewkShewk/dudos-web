@@ -17,9 +17,7 @@ function isWithin(pathname: string, url: string) {
 
 // Shows the sidebar location of the current page, e.g. "Tournament Tools / Pairings".
 export function AppBreadcrumb() {
-	const path = usePathname()
-	// Student pages have no nav entry of their own; they are reached through Schools.
-	const pathname = isWithin(path, "/students") ? "/schools" : path
+	const pathname = usePathname()
 	const section = data.navMain.find(section => section.items.some(item => isWithin(pathname, item.url)))
 	const page = section?.items.find(item => isWithin(pathname, item.url))
 

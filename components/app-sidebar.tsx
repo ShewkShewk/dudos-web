@@ -87,6 +87,10 @@ export const data = {
 					url: "/schools",
 				},
 				{
+					title: "Student Search",
+					url: "/students",
+				},
+				{
 					title: "Student Participation",
 					url: "/reports/student-participation"
 				}

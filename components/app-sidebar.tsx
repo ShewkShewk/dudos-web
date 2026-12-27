@@ -24,7 +24,7 @@ import {
 	PieChartIcon,
 	MapIcon,
 	TerminalIcon,
-	FileTextIcon
+	Building2Icon
 } from "lucide-react"
 
 export const data = {
@@ -41,10 +41,6 @@ export const data = {
 				{
 					title: "Tournaments",
 					url: "/tournaments/load",
-				},
-				{
-					title: "Schools",
-					url: "/schools",
 				},
 			],
 		},
@@ -79,13 +75,17 @@ export const data = {
 			],
 		},
 		{
-			title: "Reports",
+			title: "Org Tools",
 			url: "#",
 			icon: (
-				<FileTextIcon
+				<Building2Icon
 				/>
 			),
 			items: [
+				{
+					title: "Schools",
+					url: "/schools",
+				},
 				{
 					title: "Student Participation",
 					url: "/reports/student-participation"

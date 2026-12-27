@@ -192,3 +192,24 @@ export type Student = {
 	// Every imported tournament the student was entered in, even with no active entry there.
 	tournaments: TournamentParticipationEntry[];
 }
+
+export type StudentSearchResult = {
+	tabroomId: number;
+	// null when unset.
+	districtId: string | null;
+	firstName: string;
+	// "" when the student has no middle name.
+	middleName: string;
+	lastName: string;
+	gradYear: number;
+	// The student's current school. schoolName is "" when it has no stored name.
+	schoolId: number;
+	schoolName: string;
+}
+
+// Returned by this app's /api/students/search route, not by the backend.
+export type StudentSearchResponse = {
+	students: StudentSearchResult[];
+	// True when more students matched than were returned.
+	hasMore: boolean;
+}

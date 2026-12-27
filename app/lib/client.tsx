@@ -9,6 +9,7 @@ import {
 	Student,
 	StudentMetadata,
 	StudentParticipationReport,
+	StudentSearchResult,
 	Summary,
 	Tournament,
 	TournamentActiveStudent,
@@ -88,6 +89,13 @@ export async function SyncSchoolStudentDistrictIds(schoolId: number, force: bool
 		method: "POST",
 		params: force ? {force: "true"} : {},
 	})
+}
+
+// Students whose first, middle or last name contains every word of the query, in any order and case.
+// Last names starting with one of the words come first. limit is at most 100, and nothing says
+// whether it cut the list short.
+export async function SearchStudents(query: string, limit: number): Promise<StudentSearchResult[]> {
+	return apiRequest<StudentSearchResult[]>(`/students/search`, {method: "POST", data: {query, limit}})
 }
 
 // Tournaments are ordered by start date, undated ones last. 404 when the student isn't stored.

@@ -73,7 +73,7 @@ The spec at `docs/openapi.yaml` in dudosapi is the source of truth for endpoints
 
 1. **Use the local clone first:** `~/GolandProjects/dudosapi/docs/openapi.yaml`.
    - Run `git -C ~/GolandProjects/dudosapi status -sb` to check it's on `main` and not behind. If it's stale, say so rather than trusting it blindly.
-2. **Fallback if there's no local clone:** fetch https://raw.githubusercontent.com/ShewkShewk/dudosapi/main/docs/openapi.yaml with WebFetch. The `gh` CLI isn't installed.
+2. **Fallback if there's no local clone:** fetch https://raw.githubusercontent.com/ShewkShewk/dudosapi/main/docs/openapi.yaml with WebFetch, or use the `gh` CLI, which is installed and logged in.
 3. **Look up an endpoint:**
    - Find its path under `paths:`, e.g. `grep -n "/tournaments/{id}/events/schools:" -A30`, to get the `operationId`, description and response `$ref`.
    - Follow the `$ref` to `components/schemas/<Name>`, e.g. `awk '/^    <Name>:/{f=1;print;next} f&&/^    [A-Za-z]/{exit} f' docs/openapi.yaml`. Resolve nested `$ref`s the same way.

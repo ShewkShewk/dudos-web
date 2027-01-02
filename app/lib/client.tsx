@@ -35,6 +35,13 @@ export async function GetLatestPairings(tournamentId: string): Promise<Tournamen
 	return apiRequest<TournamentPairings>(`/tournaments/${tournamentId}/pairings/latest`, {method: "GET"})
 }
 
+// Marks every judge the last import stored for the section as started in Tabroom. The pairings keep
+// their old started flags until the next import. Safe to repeat. 409 when the section has no judges
+// or a judge has no Tabroom account, 502 when Tabroom refused; other judges may still have started.
+export async function StartSection(sectionId: number) {
+	return apiRequest(`/sections/${sectionId}/start`, {method: "POST"})
+}
+
 export async function GetSchoolsStatus(tournamentId: string): Promise<TournamentSchoolsStatus> {
 	return apiRequest<TournamentSchoolsStatus>(`/tournaments/${tournamentId}/schools/status`, {method: "GET"})
 }

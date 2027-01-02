@@ -7,18 +7,20 @@ import { EyeIcon, EyeOffIcon, PlayIcon } from "lucide-react";
 export interface EventPairingsProps {
 	eventPairing: EventPairing
 	onHide: () => void
+	// Shows the Start column.
+	startMode: boolean
 	startingSections: ReadonlySet<number>
 	onStart: (pairing: SectionPairing) => void
 }
 
-export function EventPairingTable({eventPairing, onHide, startingSections, onStart}: EventPairingsProps) {
+export function EventPairingTable({eventPairing, onHide, startMode, startingSections, onStart}: EventPairingsProps) {
 	let colGroup = (
 		<colgroup>
 			<col className="w-[7%]"/>
-			<col className="w-[36%]"/>
-			<col className="w-[36%]"/>
-			<col className="w-[14%]"/>
-			<col className="w-[7%]"/>
+			<col className={startMode ? "w-[36%]" : "w-[39%]"}/>
+			<col className={startMode ? "w-[36%]" : "w-[39%]"}/>
+			<col className={startMode ? "w-[14%]" : "w-[15%]"}/>
+			{startMode && <col className="w-[7%]"/>}
 		</colgroup>
 	)
 	if (eventPairing.flighted) {
@@ -26,10 +28,10 @@ export function EventPairingTable({eventPairing, onHide, startingSections, onSta
 			<colgroup>
 				<col className="w-[7%]"/>
 				<col className="w-[4%]"/>
-				<col className="w-[34%]"/>
-				<col className="w-[34%]"/>
-				<col className="w-[14%]"/>
-				<col className="w-[7%]"/>
+				<col className={startMode ? "w-[34%]" : "w-[37%]"}/>
+				<col className={startMode ? "w-[34%]" : "w-[37%]"}/>
+				<col className={startMode ? "w-[14%]" : "w-[15%]"}/>
+				{startMode && <col className="w-[7%]"/>}
 			</colgroup>
 		)
 	}
@@ -60,12 +62,13 @@ export function EventPairingTable({eventPairing, onHide, startingSections, onSta
 							<TableHead className="py-0 text-[9px]">Aff</TableHead>
 							<TableHead className="py-0 text-[9px]">Neg</TableHead>
 							<TableHead className="py-0 text-[9px]">Judges</TableHead>
-							<TableHead className="p-0 text-center text-[9px]">Start</TableHead>
+							{startMode && <TableHead className="p-0 text-center text-[9px]">Start</TableHead>}
 						</TableRow>
 					</TableHeader>
 					<TableBody>
 						{pairings.map((pairing) => (
 							<PairingRow pairing={pairing} flighted={eventPairing.flighted}
+							            startMode={startMode}
 							            starting={startingSections.has(pairing.sectionId)}
 							            onStart={() => onStart(pairing)}
 							            key={pairing.sectionId}></PairingRow>
@@ -104,11 +107,12 @@ export function HiddenEventsBar({hiddenEventNames, onShow, onShowAll}: HiddenEve
 interface PairingRowProps {
 	pairing: SectionPairing
 	flighted: boolean
+	startMode: boolean
 	starting: boolean
 	onStart: () => void
 }
 
-function PairingRow({pairing, flighted, starting, onStart}: PairingRowProps) {
+function PairingRow({pairing, flighted, startMode, starting, onStart}: PairingRowProps) {
 	const affTeam = pairing.affEntry ? pairing.affEntry : pairing.negEntry
 	const negTeam = pairing.affEntry ? pairing.negEntry : null
 
@@ -143,16 +147,19 @@ function PairingRow({pairing, flighted, starting, onStart}: PairingRowProps) {
 		<TableCell className="py-0 text-[9px] whitespace-normal wrap-break-words">{
 			pairing.judges?.map(judge => (judge.name)).join(",")
 		}</TableCell>
-		<TableCell className="p-0 text-center">
-			{
-				canStart &&
-				<Button variant="constructive" size="icon-xs" className="size-5 cursor-pointer"
-				        aria-label={`Start room ${room}`} title={`Start room ${room}`}
-				        disabled={starting} onClick={onStart}>
-					<PlayIcon/>
-				</Button>
-			}
-		</TableCell>
+		{
+			startMode &&
+			<TableCell className="p-0 text-center">
+				{
+					canStart &&
+					<Button variant="constructive" size="icon-xs" className="size-5 cursor-pointer"
+					        aria-label={`Start room ${room}`} title={`Start room ${room}`}
+					        disabled={starting} onClick={onStart}>
+						<PlayIcon/>
+					</Button>
+				}
+			</TableCell>
+		}
 	</TableRow>)
 }
 
